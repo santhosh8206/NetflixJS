@@ -19,11 +19,7 @@ const POSTER_BASE = 'https://image.tmdb.org/t/p/w500';
 
 let allMovies = [];
 
- menuBtn.addEventListener("click", () => {
-    navLinks.classList.toggle("active");
-  });
-// ===== Initialize =====
-document.addEventListener('DOMContentLoaded', fetchAllContent);
+
 
 // ===== Fetch All Categories =====
 async function fetchAllContent() {
@@ -101,8 +97,7 @@ function displayMovies(items, container) {
     const card = document.createElement('div');
     card.classList.add('movie-card');
     card.innerHTML = `
-      <img src="${posterUrl}" alt="${title}" loading="lazy">
-      </div>
+      <img src="${posterUrl}" alt="${title}" loading="lazy"></div>
     `;
 
     card.addEventListener('click', () => {
@@ -128,35 +123,54 @@ window.addEventListener('scroll', () => {
   header.classList.toggle('scrolled', window.scrollY > 50);
 });
 
-// ===== Search Toggle =====
 searchBtn.addEventListener('click', (e) => {
   e.stopPropagation();
   searchBox.classList.toggle('active');
-  searchInput.focus();
-});
 
-// ===== Close Search When Clicking Outside =====
-document.addEventListener('click', (e) => {
-  if (!searchBox.contains(e.target)) {
-    searchBox.classList.remove('active');
+  if (searchBox.classList.contains('active')) {
+    searchInput.disabled = false;   // enable input
+    searchInput.focus();
+  } else {
+    searchInput.disabled = true;    // disable input
     searchInput.value = '';
     moviesContainer.style.display = 'none';
   }
 });
 
+
+document.addEventListener('click', (e) => {
+  if (!searchBox.contains(e.target)) {
+    searchBox.classList.remove('active');
+    searchInput.value = '';
+    searchInput.disabled = true;  // disable when closed
+    moviesContainer.style.display = 'none';
+  }
+});
+
+
 // ===== Live Search Filter =====
 searchInput.addEventListener('input', () => {
   const query = searchInput.value.toLowerCase().trim();
+
   if (!query) {
     moviesContainer.style.display = 'none';
     return;
   }
 
-  const filtered = allMovies.filter(m =>
+  // FILTER MATCHED MOVIES
+  let filtered = allMovies.filter(m =>
     (m.title || m.name).toLowerCase().includes(query)
   );
-  displaySearchResults(filtered);
+
+  // REMOVE DUPLICATES BY ID
+  const uniqueResults = filtered.filter(
+    (movie, index, self) => index === self.findIndex(m => m.id === movie.id)
+  );
+
+  // DISPLAY UNIQUE MOVIES ONLY
+  displaySearchResults(uniqueResults);
 });
+
 
 // ===== Display Search Results =====
 function displaySearchResults(movies) {
@@ -192,3 +206,8 @@ function displaySearchResults(movies) {
 }
 
 
+ menuBtn.addEventListener("click", () => {
+    navLinks.classList.toggle("active");
+  });
+// ===== Initialize =====
+document.addEventListener('DOMContentLoaded', fetchAllContent);

@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Movie Details</title>
+  <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
   <style>
     * {
@@ -240,8 +241,21 @@
 <body>
 
   <header>
-    <button id="back-btn" class="back-btn"><i class="fa-solid fa-arrow-left"></i></button>
+    <div>
+      <button id="back-btn" class="back-btn"><i class="fa-solid fa-arrow-left"></i></button>
     <a href="index.html" class="logo">NETFLIX</a>
+    </div>
+    
+    <div class="nav-links">
+      <a href="./index.html" class="active">Home</a>
+      <a href="./tvshow.html">TV Shows</a>
+      <a href="./movies.html">Movies</a>
+      <a href="./new.html">New & Popular</a>
+      <a href="./mylist.html">My List</a>
+    </div>
+    <button class="menu-btn" id="menu-toggle">
+      ☰
+    </button>
   </header>
 
   <section class="hero" id="hero">
@@ -257,7 +271,7 @@
 
   <!-- Season + Episodes -->
   <div class="season-container p-5" id="season-section" style="display:none;">
-      <h1 id="movie-title">Recommeded for you</h1>
+      <h1 id="movie-title">Episode-info</h1>
       <select id="season-select" class="season-select"></select>
       <div class="episodes" id="episodes-list"></div>
   </div>
@@ -270,6 +284,8 @@
     </div>
     <iframe id="video-frame" allowfullscreen></iframe>
   </div>
+    <h2 class="section-title">More like's you</h2>
+<div id="recommended-container" class="recommended-row"></div>
 
   <script src="movie.js"></script>
 </body>

@@ -17,14 +17,17 @@
       <a href="new.html" class="active">New & Popular</a>
       <a href="mylist.html">My List</a>
     </div>
-    <!-- <div class="nav-icons">
+     <div class="nav-icons">
+      
       <div class="search-wrapper" id="search-box">
-        <input type="text" id="search-input" placeholder="Search new titles..." />
         <button id="search-btn"><i class="fas fa-search"></i></button>
+        <input type="text" id="search-input" placeholder="Search movies..." />
       </div>
-      <i class="fas fa-bell"></i>
-      <div class="user-profile"><i class="fas fa-user"></i></div>
-    </div> -->
+      <a href="./login.html">  <div class="user-profile"><i class="fas fa-user-circle fa-xl"></i></div></a>
+    </div>
+    <button class="menu-btn" id="menu-toggle">
+      ☰
+    </button>
   </header>
 
   
@@ -35,6 +38,7 @@
     </div>
 </section>
   <h2 style="padding:0 60px;">New & Popular</h2>
+  <div id="movies-container"></div>
   <section id="new-row" class="row">
      <!-- Spinner -->
     <div id="spinner" class="show">
@@ -42,7 +46,6 @@
     </div>
   </section>
 
-  <div id="movies-container"></div>
 
   <script src="./category.js"></script>
 </body>
