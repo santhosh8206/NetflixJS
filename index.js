@@ -59,21 +59,34 @@ async function fetchCategory(url) {
 // ===== Hero Banner =====
 function updateHeroBanner(item) {
   if (!item) return;
+
   const imageUrl = `${IMG_BASE}${item.backdrop_path}`;
   const title = item.title || item.name;
   const overview = item.overview?.slice(0, 200) + '…';
   const year = (item.first_air_date || item.release_date || '').split('-')[0];
 
-  heroBanner.style.backgroundImage = `linear-gradient(to bottom, rgba(0,0,0,0.5), rgba(0,0,0,0.9)), url(${imageUrl})`;
+  // Set background
+  heroBanner.style.backgroundImage =
+    `linear-gradient(to bottom, rgba(0,0,0,0.5), rgba(0,0,0,0.9)), url(${imageUrl})`;
+
+  // Inject content
   heroBanner.innerHTML = `
     <div class="hero-content">
       <h1>${title}</h1>
       <p class="hero-year">${year || ''}</p>
       <p>${overview || ''}</p>
-      <button class="btn btn-play">▶ Play</button>
+      <button id="hero-play-btn" class="btn btn-play">▶ Play</button>
     </div>
   `;
+
+  // Add event listener to the play button
+  const playBtn = document.getElementById("hero-play-btn");
+  playBtn.addEventListener('click', () => {
+    const type = item.media_type || (item.first_air_date ? 'tv' : 'movie');
+    window.location.href = `movie.html?id=${item.id}&type=${type}`;
+  });
 }
+
 
 // ===== Display Movies =====
 function displayMovies(items, container) {

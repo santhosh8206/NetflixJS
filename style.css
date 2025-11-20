@@ -183,7 +183,7 @@ header.scrolled {
 .row {
   display: flex;
   flex-wrap: wrap;
-  gap: 10px;
+  gap: 40px;
   padding: 20px 50px;
   justify-content: flex-start;
 }
