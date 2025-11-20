@@ -8,6 +8,8 @@ const searchBox = document.getElementById('search-box');
 const searchBtn = document.getElementById('search-btn');
 const searchInput = document.getElementById('search-input');
 const moviesContainer = document.getElementById('movies-container');
+ const menuBtn = document.getElementById("menu-toggle");
+  const navLinks = document.querySelector(".nav-links");
 
 // ===== TMDB Configuration =====
 const API_KEY = 'eaadf1eff34aad27fc63545413fef65e';
@@ -17,6 +19,9 @@ const POSTER_BASE = 'https://image.tmdb.org/t/p/w500';
 
 let allMovies = [];
 
+ menuBtn.addEventListener("click", () => {
+    navLinks.classList.toggle("active");
+  });
 // ===== Initialize =====
 document.addEventListener('DOMContentLoaded', fetchAllContent);
 
@@ -84,9 +89,6 @@ function displayMovies(items, container) {
     card.classList.add('movie-card');
     card.innerHTML = `
       <img src="${posterUrl}" alt="${title}" loading="lazy">
-      <div class="movie-info">
-        <div class="movie-title">${title}</div>
-        <div class="movie-meta">${year || ''}</div>
       </div>
     `;
 
