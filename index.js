@@ -69,7 +69,7 @@ function updateHeroBanner(item) {
   heroBanner.innerHTML = `
     <div class="hero-content">
       <h1>${title}</h1>
-      <p class="hero-year">${year || ''}</p>
+   
       <p>${overview || ''}</p>
       <button id="hero-play-btn" class="btn btn-play">▶ Play</button>
     </div>

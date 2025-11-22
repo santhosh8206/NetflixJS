@@ -4,8 +4,13 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Movie Details</title>
-  <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+  <link rel="stylesheet" href="style.css">
+  <link
+  rel="stylesheet"
+  href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css"
+/>
+  
   <style>
     * {
       margin: 0;
@@ -96,7 +101,8 @@
     }
 
     .btn {
-      padding: 12px 24px;
+      margin-top: 0px;
+      padding: 12px 24px ;
       border-radius: 4px;
       border: none;
       cursor: pointer;
@@ -234,6 +240,99 @@
   font-size: 26px;
   opacity: 0.7;
 }
+   /* ===== Mobile Navigation Menu ===== */
+.menu-btn {
+  display: none;
+  background: none;
+  border: none;
+  font-size: 24px;
+  color: #fff;
+  cursor: pointer;
+  margin-right:20px ;
+}
+
+/* Mobile Menu (Hidden Initially) */
+.nav-links {
+  transition: max-height 0.4s ease;
+}
+
+/* Mobile View */
+@media (max-width: 768px) {
+  .menu-btn {
+    display: block;
+  }
+
+  .nav-links {
+    position: absolute;
+    top: 60px;
+    left: 0;
+    width: 100%;
+    background: rgba(0,0,0,0.95);
+    flex-direction: column;
+    gap: 20px;
+    padding: 20px 0;
+    align-items: center;
+    max-height: 0;
+    overflow: hidden;
+  }
+
+  /* Show menu when active */
+  .nav-links.active {
+    max-height: 300px;
+  }
+
+  /* Deactivate Desktop layout */
+  header {
+    padding: 12px 20px;
+  }
+}
+
+.episode-card-row {
+    display: flex;
+    background: #1c1c1c;
+    border-radius: 10px;
+    overflow: hidden;
+    margin-bottom: 12px;
+    cursor: pointer;
+    transition: transform .2s;
+}
+
+.episode-card-row:hover {
+    transform: scale(1.02);
+}
+
+/* LEFT IMAGE (fixed width) */
+.ep-left {
+    flex-shrink: 0;              /* prevents image squish */
+}
+
+.ep-img {
+    width: 120px;                /* ← adjust as you like */
+    height: 100%;
+    object-fit: cover;
+    border-radius: 8px 0 0 8px;
+}
+
+/* RIGHT CONTENT */
+.ep-right {
+    padding: 10px;
+    flex: 1;                     /* take remaining space */
+}
+
+.ep-title {
+    font-size: 18px;
+    font-weight: bold;
+    margin-bottom: 6px;
+    color: #fff;
+}
+
+.ep-overview {
+    font-size: 13px;
+    color: #ccc;
+    line-height: 1.4;
+}
+
+
 
   </style>
 </head>
@@ -269,24 +368,27 @@
     </div>
   </section>
 
-  <!-- Season + Episodes -->
-  <div class="season-container p-5" id="season-section" style="display:none;">
-      <h1 id="movie-title">Episode-info</h1>
-      <select id="season-select" class="season-select"></select>
-      <div class="episodes" id="episodes-list"></div>
-  </div>
+ <div class="season-container p-5" id="season-section" style="display:none;">
+    <h1 id="movie-title">Episode-info</h1>
+    <select id="season-select" class="season-select"></select>
+
+    <div class="episodes-row" id="episodes-list"></div>
+
+    <button id="view-more-btn" class="view-more-btn">View More</button>
+</div>
+
 
   <!-- Player -->
   <div class="player-overlay" id="player-overlay">
     <div class="player-header">
       <h2 id="player-title"></h2>
-      <button id="close-player" class="btn-info"><i class="fa-solid fa-xmark"></i></button>
+      <button id="close-player" class="btn-info"><i class="fa-solid fa-xmark fa-2xl"></i></button>
     </div>
     <iframe id="video-frame" allowfullscreen></iframe>
   </div>
     <h2 class="section-title">More like's you</h2>
 <div id="recommended-container" class="recommended-row"></div>
 
-  <script src="movie.js"></script>
+  <script src="./movie.js"></script>
 </body>
 </html>
